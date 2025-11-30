@@ -1,0 +1,49 @@
+import { useState, useEffect } from "react";
+
+function TodoApp() {
+  const [todo, setTodo] = useState("");
+  const [list, setList] = useState(
+    JSON.parse(localStorage.getItem("list")) || []
+  );
+
+  useEffect(() => {
+    localStorage.setItem("list", JSON.stringify(list));
+  }, [list]);
+
+  const addTodo = () => {
+    if (todo.trim() === "") return;
+    setList([...list, todo]);
+    setTodo("");
+  };
+
+  return (
+    <div style={{ width: "300px", margin: "20px auto" }}>
+      <h2>Todo App</h2>
+
+      <input
+        type="text"
+        value={todo}
+        onChange={(e) => setTodo(e.target.value)}
+        placeholder="Write your task"
+        style={{ width: "100%", padding: "8px" }}
+      />
+
+      <button
+        onClick={addTodo}
+        style={{ width: "100%", marginTop: "10px", padding: "8px" }}
+      >
+        Add Todo
+      </button>
+
+      <ul style={{ marginTop: "20px" }}>
+        {list.map((item, index) => (
+          <li key={index} style={{ marginBottom: "10px" }}>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default TodoApp;
